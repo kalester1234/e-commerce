@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-manrope), sans-serif;
+  --font-heading: var(--font-noto-serif), serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+
+  --color-primary: #005F56; /* Aurora Teal */
+  --color-primary-dark: #00433C;
+  --color-secondary: #D4A373; /* Warm Sand */
+  --color-accent: #B85C5C; /* Soft Terracotta / Rose */
+  --color-success: #52796F;
+  --color-error: #9A031E;
+  --color-warning: #E36414;
+  
+  --color-bg-light: #FAF8F5; /* Warm Alabaster Cream */
+  --color-bg-dark: #121412; /* Deep Forest Charcoal */
+  
+  --animate-gradient: gradient 15s ease infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+:root {
+  --background: #FAF8F5;
+  --foreground: #121412;
+}
+
+.dark {
+  --background: #121412;
+  --foreground: #FAF8F5;
+}
+
+* {
+  border-color: var(--color-zinc-200);
+}
+
+.dark * {
+  border-color: var(--color-zinc-800);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.dark .glass-panel {
+  background: rgba(9, 9, 11, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.03);
+}
+
+.dark .glass-card {
+  background: rgba(18, 18, 22, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Luxury Mesh Gradients */
+.bg-mesh-gradient {
+  background: linear-gradient(-45deg, #4f46e520, #06b6d420, #f9731610, #4f46e510);
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+}
+
+.dark .bg-mesh-gradient {
+  background: linear-gradient(-45deg, #4f46e515, #06b6d415, #f9731605, #000000);
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.2);
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(75, 85, 99, 0.3);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.4);
+}
+
+/* Form inputs styling */
+input, select, textarea {
+  outline: none;
+}
+
+/* Hide Spin Buttons */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type=number] {
+  -moz-appearance: textfield;
+}
